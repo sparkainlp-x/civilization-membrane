@@ -22,6 +22,18 @@ unstable, context/predictor late RMS 0.037. Caveats in results:
 observer-zero is architectural, plain delay divergence unsaturated,
 cascade location set by threshold distribution minimum.
 
+**Measured v0.5.0 messenger extension: 4/6 PASS** (primary seeds
+1401-1464; robustness 1501-1564 5/6; prereg frozen first). Metaphor
+only, no proof claim about Jesus/religion/history, faith boundary
+explicit. Word alone = baseline exactly (0.086), triad
+word+discernment+actuation ignites to 1.000; threshold event sharp
+(0.14->0.16 jump 0.676); diaspora carries pattern across isolation
+(B 0.996 vs 0.000); every-unit anchor err 0.200 vs minority 0.900.
+FAILs kept: scattered-vs-capital margin seed-sensitive (0.143 primary
+< 0.20 bar, 0.219 robustness); persecution RMSE bars unreachable at
+this pattern scale / local redundancy depth (knowing 0.037 < local
+0.047 < unaware 0.186, ordering only).
+
 **Measured v0.3.0: 4/6 spatial-temporal claims PASS** (primary seeds
 701-764, robustness 801-864 agree; prereg frozen before measuring).
 Trauma spreads diffusively (arrival t=84/43/22 at D=0.05/0.10/0.20,
@@ -68,6 +80,7 @@ qualitative rhymes, not measurements.
 ~/workspace/.py311/bin/python3.11 run_v020.py
 ~/workspace/.py311/bin/python3.11 run_v030.py
 ~/workspace/.py311/bin/python3.11 run_v040.py
+~/workspace/.py311/bin/python3.11 run_v050.py
 ~/workspace/.py311/bin/python3.11 -m pytest -q
 ```
 
@@ -76,6 +89,23 @@ Files: `civilization.py`, `run_v010.py`, `test_civilization.py`,
 `results_v0.2.0.md/.json`, `run_v020.py`, `test_civilization_v020.py`,
 `prereg_v0.3.0.md`, `results_v0.3.0.md/.json`, `run_v030.py`,
 `test_civilization_v030.py`, `prereg_v0.4.0.md`,
-`results_v0.4.0.md/.json`, `run_v040.py`, `test_civilization_v040.py`.
+`results_v0.4.0.md/.json`, `run_v040.py`, `test_civilization_v040.py`, `prereg_v0.5.0.md`,
+`results_v0.5.0.md/.json`, `run_v050.py`, `test_civilization_v050.py`.
 
 Measured. Not claimed.
+
+## v0.6.0 corrected messenger laws (6/6 PASS, M1/M4 stay FAIL)
+
+Prereg `prereg_v0.6.0.md` frozen first; primary 1601-1664,
+robustness 1701-1764 agree. Scatter-vs-capital margin is real but
+modest and an inverted-U in dose (margins B=4/16/48:
+0.004/0.611/0.000 primary, 0.000/0.223/0.000 robustness; scatter
+median bimodal near threshold, exact magnitude seed-sensitive —
+why M1's 0.20 bar failed). Dispersion law: dose as 1/4/16 clusters
+final 0.174/0.219/0.691 — nucleation-site count drives ignition.
+Corrected persecution architecture (coordinate RMS 1, local
+redundancy 4): RMSE knowing 0.089 < 0.20, local 0.530 and unaware
+0.507 > 0.40. Redundancy law: local RMSE r=1/2/4/8 =
+0.846/0.739/0.530/0.292. Scale law disclosed as near-identity
+explaining the M4 flaw. Run: `run_v060.py`; files
+`prereg/results_v0.6.0.*`, `test_civilization_v060.py`.

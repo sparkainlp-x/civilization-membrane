@@ -1,0 +1,92 @@
+{
+  "primary": {
+    "margins": {
+      "4": {
+        "scatter": 0.10546875,
+        "capital": 0.1015625,
+        "margin": 0.00390625
+      },
+      "16": {
+        "scatter": 0.78125,
+        "capital": 0.169921875,
+        "margin": 0.611328125
+      },
+      "48": {
+        "scatter": 1.0,
+        "capital": 1.0,
+        "margin": 0.0
+      }
+    },
+    "clusters": {
+      "1": 0.173828125,
+      "4": 0.21875,
+      "16": 0.69140625
+    },
+    "rmse_holo_knowing": 0.088526561429569,
+    "rmse_local": 0.5300903529488906,
+    "rmse_holo_unaware": 0.5073286289287404,
+    "redundancy_rmse": {
+      "1": 0.8461775684733522,
+      "2": 0.7391184532145124,
+      "4": 0.5300903529488906,
+      "8": 0.29210266950709685
+    },
+    "local_scale2_ratio": 2.0,
+    "holo_knowing_scale2_ratio": 0.9999999999999999,
+    "claims": {
+      "H1_margin_real_modest": true,
+      "H2_margin_inverted_U": true,
+      "H3_dispersion_law": true,
+      "H4_corrected_persecution_bars": true,
+      "H5_redundancy_law": true,
+      "H6_scale_law": true
+    },
+    "pass": 6,
+    "total": 6
+  },
+  "robustness": {
+    "margins": {
+      "4": {
+        "scatter": 0.10546875,
+        "capital": 0.10546875,
+        "margin": 0.0
+      },
+      "16": {
+        "scatter": 0.3828125,
+        "capital": 0.16015625,
+        "margin": 0.22265625
+      },
+      "48": {
+        "scatter": 1.0,
+        "capital": 1.0,
+        "margin": 0.0
+      }
+    },
+    "clusters": {
+      "1": 0.1640625,
+      "4": 0.283203125,
+      "16": 0.3828125
+    },
+    "rmse_holo_knowing": 0.08990620898833024,
+    "rmse_local": 0.5145316954750764,
+    "rmse_holo_unaware": 0.5111941111089839,
+    "redundancy_rmse": {
+      "1": 0.8666838862293063,
+      "2": 0.7296632467268833,
+      "4": 0.5145316954750764,
+      "8": 0.2948360306505138
+    },
+    "local_scale2_ratio": 2.0,
+    "holo_knowing_scale2_ratio": 0.9999999999999996,
+    "claims": {
+      "H1_margin_real_modest": true,
+      "H2_margin_inverted_U": true,
+      "H3_dispersion_law": true,
+      "H4_corrected_persecution_bars": true,
+      "H5_redundancy_law": true,
+      "H6_scale_law": true
+    },
+    "pass": 6,
+    "total": 6
+  }
+}

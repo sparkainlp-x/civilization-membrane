@@ -648,3 +648,153 @@ def f5_interplanetary(seeds, d=12):
                for s in seeds]
         out[name] = float(np.median(rms))
     return out
+
+
+# --- v0.5.0 messenger extension (metaphor only; no religion/history claim) ---
+
+def _neighbours(n=16):
+    idx = np.arange(n * n).reshape(n, n)
+    return np.array([[idx[(i + 1) % n, j], idx[(i - 1) % n, j],
+                      idx[i, (j + 1) % n], idx[i, (j - 1) % n]]
+                     for i in range(n) for j in range(n)])
+
+
+def _messenger_cascade(state, theta, neigh, T=12):
+    state = state.copy()
+    for _ in range(T):
+        expo = 0.5 * state.mean() + 0.5 * state[neigh].mean(1)
+        new = (~state) & (expo >= theta)
+        if not new.any():
+            break
+        state |= new
+    return state
+
+
+def messenger_run(seed, q0=0.08, dose=16, strategy="scatter", T=12):
+    rng = np.random.default_rng(seed)
+    N = 256
+    theta = rng.uniform(0.2, 0.6, N)
+    state = np.zeros(N, bool)
+    state[rng.choice(N, int(q0 * N), replace=False)] = True
+    free = np.where(~state)[0]
+    if strategy == "scatter" and dose:
+        state[rng.choice(free, dose, replace=False)] = True
+    elif strategy == "capital" and dose:
+        pos = np.column_stack(np.divmod(np.arange(N), 16))
+        d = np.linalg.norm(pos - 7.5, axis=1)
+        state[free[np.argsort(d[free])[:dose]]] = True
+    elif strategy == "triad":
+        sel = rng.choice(free, 32, replace=False)
+        state[sel[:16]] = True
+        theta[sel[16:]] -= 0.25
+    elif strategy in ("word", "none"):
+        pass
+    return float(_messenger_cascade(state, theta, _neighbours(), T).mean())
+
+
+def messenger_median(seeds, **kw):
+    return float(np.median([messenger_run(s, **kw) for s in seeds]))
+
+
+def persecution_rmse(seed, mode):
+    """Destroy 75% carriers; reconstruct pattern dim 32."""
+    rng = np.random.default_rng(seed)
+    dim, carriers = 32, 256
+    pattern = rng.normal(size=dim)
+    pattern /= np.linalg.norm(pattern)
+    keep = rng.choice(carriers, carriers // 4, replace=False)
+    if mode == "local":
+        rec = np.zeros(dim)
+        seen = np.zeros(dim, bool)
+        for c in keep:
+            k = c % dim
+            rec[k] = pattern[k]
+            seen[k] = True
+        # unseen coordinates stay 0 (photographic amputation)
+    elif mode in ("holo_knowing", "holo_unaware"):
+        signs = np.ones(carriers) if mode == "holo_knowing" \
+            else rng.choice([-1.0, 1.0], carriers)
+        stored = signs[:, None] * pattern[None, :] \
+            + rng.normal(0, 0.3, (carriers, dim))
+        rec = stored[keep].mean(0)
+        if mode == "holo_knowing":
+            rec = rec / max(np.linalg.norm(rec), 1e-9)
+    return float(np.sqrt(np.mean((rec - pattern) ** 2)))
+
+
+def diaspora_run(seed, migration=2, T=30):
+    rng = np.random.default_rng(seed)
+    N = 256
+    theta = rng.uniform(0.2, 0.6, 2 * N)
+    state = np.zeros(2 * N, bool)
+    state[rng.choice(N, int(0.22 * N), replace=False)] = True
+    neigh = _neighbours()
+    for _ in range(T):
+        for off in (0, N):
+            s = state[off:off + N]
+            expo = 0.5 * s.mean() + 0.5 * s[neigh].mean(1)
+            state[off:off + N] = s | ((~s) & (expo >= theta[off:off + N]))
+        if migration:
+            a = rng.choice(N, migration, replace=False)
+            b = N + rng.choice(N, migration, replace=False)
+            state[a], state[b] = state[b].copy(), state[a].copy()
+            theta[a], theta[b] = theta[b].copy(), theta[a].copy()
+    return float(state[N:].mean())
+
+
+def anchor_errors():
+    """Common-mode bias 1: minority fully anchored vs every-unit floor."""
+    minority = 0.9 * 1.0 + 0.1 * 0.0
+    every = (1 - 0.8) * 1.0
+    return float(minority), float(every)
+
+
+# --- v0.6.0 corrected messenger laws (prereg_v0.6.0.md frozen) ---
+
+def messenger_cluster_run(seed, q0=0.08, dose=16, clusters=16, T=12):
+    """Dose placed as `clusters` nucleation sites: free nodes nearest
+    to any of `clusters` random centres (torus distance)."""
+    rng = np.random.default_rng(seed)
+    N = 256
+    theta = rng.uniform(0.2, 0.6, N)
+    state = np.zeros(N, bool)
+    state[rng.choice(N, int(q0 * N), replace=False)] = True
+    free = np.where(~state)[0]
+    if dose:
+        centres = rng.choice(N, clusters, replace=False)
+        pos = np.column_stack(np.divmod(np.arange(N), 16)).astype(float)
+        d = np.abs(pos[free][:, None, :] - pos[centres][None, :, :])
+        d = np.minimum(d, 16 - d)
+        dist = np.sqrt((d ** 2).sum(2)).min(1)
+        state[free[np.argsort(dist)[:dose]]] = True
+    return float(_messenger_cascade(state, theta, _neighbours(), T).mean())
+
+
+def persecution_v060(seed, mode, carriers=128, dim=32, destroy=0.75,
+                    scale=1.0, bias=0.5, sigma=0.5):
+    """Corrected-scale persecution reconstruction RMSE.
+
+    Pattern coordinates ~ N(0, scale). Holographic carriers store the
+    whole pattern + bias + noise; knowing subtracts bias, unaware
+    does not. Local carriers each store one coordinate
+    (redundancy = carriers/dim); unseen coordinates reconstruct as 0.
+    """
+    rng = np.random.default_rng(seed)
+    pattern = rng.normal(0, scale, dim)
+    keep_n = int(round(carriers * (1 - destroy)))
+    keep = rng.choice(carriers, keep_n, replace=False)
+    if mode == "local":
+        rec = np.zeros(dim)
+        seen = np.zeros(dim, bool)
+        for c in keep:
+            rec[c % dim] = pattern[c % dim]
+            seen[c % dim] = True
+    elif mode in ("holo_knowing", "holo_unaware"):
+        stored = pattern[None, :] + bias + rng.normal(
+            0, sigma, (carriers, dim))
+        rec = stored[keep].mean(0)
+        if mode == "holo_knowing":
+            rec = rec - bias
+    else:
+        raise ValueError(mode)
+    return float(np.sqrt(np.mean((rec - pattern) ** 2)))
