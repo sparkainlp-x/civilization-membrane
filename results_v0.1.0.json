@@ -1,0 +1,88 @@
+{
+  "primary_seeds_1_64": {
+    "c1_common_err": 0.9998140108368944,
+    "c1_independent_err": 0.01718502814130124,
+    "c2": {
+      "minority": {
+        "lock": 0.0,
+        "median_err": 0.3963379825089694
+      },
+      "every": {
+        "lock": 1.0,
+        "median_err": 0.050063021524498555
+      }
+    },
+    "c3_scores": {
+      "healthy+knowing": 0.9883317073166831,
+      "healthy+unaware": 0.829892209651213,
+      "trauma+knowing": 0.2662558460148496,
+      "trauma+unaware": 0.10261948237848595
+    },
+    "c4_periods": {
+      "0.15": 10.0,
+      "0.25": 16.0,
+      "0.35": 18.0
+    },
+    "c5": {
+      "diverse": {
+        "recovery": 1.0,
+        "median_err": 0.05180272484020332
+      },
+      "homogeneous": {
+        "recovery": 0.0,
+        "median_err": 0.31547790126437386
+      }
+    },
+    "claims": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "C4": false,
+      "C5": true
+    },
+    "pass_count": 4
+  },
+  "robustness_seeds_201_264": {
+    "c1_common_err": 0.9997534438019118,
+    "c1_independent_err": 0.017063459739195125,
+    "c2": {
+      "minority": {
+        "lock": 0.0,
+        "median_err": 0.4094260795167156
+      },
+      "every": {
+        "lock": 1.0,
+        "median_err": 0.05116018676632923
+      }
+    },
+    "c3_scores": {
+      "healthy+knowing": 0.9880698455551601,
+      "healthy+unaware": 0.8299275821678067,
+      "trauma+knowing": 0.2662912185314433,
+      "trauma+unaware": 0.10265485489507953
+    },
+    "c4_periods": {
+      "0.15": 11.0,
+      "0.25": 16.0,
+      "0.35": 18.0
+    },
+    "c5": {
+      "diverse": {
+        "recovery": 1.0,
+        "median_err": 0.051863892419741195
+      },
+      "homogeneous": {
+        "recovery": 0.0,
+        "median_err": 0.32290424235526616
+      }
+    },
+    "claims": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "C4": false,
+      "C5": true
+    },
+    "pass_count": 4
+  }
+}

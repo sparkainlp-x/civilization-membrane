@@ -1,0 +1,168 @@
+{
+  "primary_seeds_301_364": {
+    "d1_periods": {
+      "d1_k0.5kc": {
+        "measured": 8.0,
+        "analytic": 8.0
+      },
+      "d1_k0.8kc": {
+        "measured": 6.0,
+        "analytic": 6.4271762242126735
+      },
+      "d1_k0.95kc": {
+        "measured": 6.0,
+        "analytic": 6.087574135399964
+      },
+      "d2_k0.5kc": {
+        "measured": 14.0,
+        "analytic": 13.31671724491322
+      },
+      "d2_k0.8kc": {
+        "measured": 10.0,
+        "analytic": 10.727594713744772
+      },
+      "d2_k0.95kc": {
+        "measured": 10.0,
+        "analytic": 10.15018698516755
+      },
+      "d4_k0.5kc": {
+        "measured": 24.0,
+        "analytic": 23.957367721999425
+      },
+      "d4_k0.8kc": {
+        "measured": 20.0,
+        "analytic": 19.31920728723585
+      },
+      "d4_k0.95kc": {
+        "measured": 18.0,
+        "analytic": 18.272965170908986
+      },
+      "d8_k0.5kc": {
+        "measured": 46.0,
+        "analytic": 45.24486467620673
+      },
+      "d8_k0.8kc": {
+        "measured": 36.0,
+        "analytic": 36.49733068657155
+      },
+      "d8_k0.95kc": {
+        "measured": 34.0,
+        "analytic": 34.51712611910648
+      }
+    },
+    "d2_amplitude_ratios": {
+      "weak": 0.01382513449412905,
+      "strong": 16.103371060232092
+    },
+    "d3_settling_steps": {
+      "plain": 600.0,
+      "anchor": 26.0,
+      "diverse": 61.0
+    },
+    "d4_context": {
+      "single": {
+        "mean_err": 0.6855979009057975,
+        "peak_err": 1.8570882965227171
+      },
+      "tagged": {
+        "mean_err": 0.00804717142860132,
+        "peak_err": 0.01581234034792936
+      }
+    },
+    "d5_late_rms": {
+      "shared": 1.0166135634759028,
+      "independent": 0.003053245126983833
+    },
+    "claims": {
+      "D1": true,
+      "D2": true,
+      "D3": true,
+      "D4": true,
+      "D5": true
+    },
+    "pass_count": 5
+  },
+  "robustness_seeds_401_464": {
+    "d1_periods": {
+      "d1_k0.5kc": {
+        "measured": 8.0,
+        "analytic": 8.0
+      },
+      "d1_k0.8kc": {
+        "measured": 6.0,
+        "analytic": 6.4271762242126735
+      },
+      "d1_k0.95kc": {
+        "measured": 6.0,
+        "analytic": 6.087574135399964
+      },
+      "d2_k0.5kc": {
+        "measured": 14.0,
+        "analytic": 13.31671724491322
+      },
+      "d2_k0.8kc": {
+        "measured": 10.0,
+        "analytic": 10.727594713744772
+      },
+      "d2_k0.95kc": {
+        "measured": 10.0,
+        "analytic": 10.15018698516755
+      },
+      "d4_k0.5kc": {
+        "measured": 24.0,
+        "analytic": 23.957367721999425
+      },
+      "d4_k0.8kc": {
+        "measured": 20.0,
+        "analytic": 19.31920728723585
+      },
+      "d4_k0.95kc": {
+        "measured": 18.0,
+        "analytic": 18.272965170908986
+      },
+      "d8_k0.5kc": {
+        "measured": 46.0,
+        "analytic": 45.24486467620673
+      },
+      "d8_k0.8kc": {
+        "measured": 36.0,
+        "analytic": 36.49733068657155
+      },
+      "d8_k0.95kc": {
+        "measured": 34.0,
+        "analytic": 34.51712611910648
+      }
+    },
+    "d2_amplitude_ratios": {
+      "weak": 0.012837537112334072,
+      "strong": 16.102425646762107
+    },
+    "d3_settling_steps": {
+      "plain": 600.0,
+      "anchor": 26.0,
+      "diverse": 61.0
+    },
+    "d4_context": {
+      "single": {
+        "mean_err": 0.6856506143538864,
+        "peak_err": 1.8574277055957369
+      },
+      "tagged": {
+        "mean_err": 0.008070515225853845,
+        "peak_err": 0.016996186427221793
+      }
+    },
+    "d5_late_rms": {
+      "shared": 1.00882507033426,
+      "independent": 0.0025137124235046523
+    },
+    "claims": {
+      "D1": true,
+      "D2": true,
+      "D3": true,
+      "D4": true,
+      "D5": true
+    },
+    "pass_count": 5
+  }
+}
