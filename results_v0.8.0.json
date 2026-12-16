@@ -1,0 +1,88 @@
+{
+  "primary": {
+    "baseline_rho09": 0.29449261047357345,
+    "baseline_rho0": 0.11808767570369386,
+    "floors": {
+      "0": 0.29449261047357345,
+      "0.02": 0.16381275573315182,
+      "0.05": 0.10228330661528195,
+      "0.1": 0.09093746618651077
+    },
+    "barrier_global": {
+      "err_A": 0.8805468095528173,
+      "err_B": 0.8245003661056157,
+      "ratio": 0.9363504099507617,
+      "err": 0.8528779430807613
+    },
+    "barrier_regional": {
+      "err_A": 0.9258665080584034,
+      "err_B": 0.6487904266761637,
+      "ratio": 0.700738628116828
+    },
+    "anchored_regional": {
+      "err_B": 0.2924060191016083,
+      "err": 0.5130451650019903
+    },
+    "persistence60": {
+      "0.1": 0.6890311030927065,
+      "0.22": 0.4061435656110628,
+      "0.4": 0.1671159650971731
+    },
+    "persistence30_plain_q010": 0.7411520682080739,
+    "persistence30_triad_q010": 0.08236051983704035,
+    "claims": {
+      "N1_baseline_decomposition": false,
+      "N2_anchor_floor_baseline": true,
+      "N3_barrier_leak": false,
+      "N4_anchored_regional_barrier": true,
+      "N5_persistence_decay": true,
+      "N6_post_switch_triad": true,
+      "N7_floor_dose_monotone": true
+    },
+    "pass": 5,
+    "total": 7
+  },
+  "robustness": {
+    "baseline_rho09": 0.27299072129332635,
+    "baseline_rho0": 0.11965032010401991,
+    "floors": {
+      "0": 0.27299072129332635,
+      "0.02": 0.19334899321252838,
+      "0.05": 0.15060335473655867,
+      "0.1": 0.10058780953283811
+    },
+    "barrier_global": {
+      "err_A": 0.8297165172008997,
+      "err_B": 0.7567105090379829,
+      "ratio": 0.9120109017364062,
+      "err": 0.8051179206393603
+    },
+    "barrier_regional": {
+      "err_A": 0.8285878948485967,
+      "err_B": 0.5300837090982362,
+      "ratio": 0.6397434869539043
+    },
+    "anchored_regional": {
+      "err_B": 0.25222972594670223,
+      "err": 0.46840204939777336
+    },
+    "persistence60": {
+      "0.1": 0.7884642553410449,
+      "0.22": 0.48074063699388964,
+      "0.4": 0.17258801886176584
+    },
+    "persistence30_plain_q010": 0.7758877385329341,
+    "persistence30_triad_q010": 0.050397245053911514,
+    "claims": {
+      "N1_baseline_decomposition": false,
+      "N2_anchor_floor_baseline": false,
+      "N3_barrier_leak": false,
+      "N4_anchored_regional_barrier": true,
+      "N5_persistence_decay": true,
+      "N6_post_switch_triad": true,
+      "N7_floor_dose_monotone": true
+    },
+    "pass": 4,
+    "total": 7
+  }
+}

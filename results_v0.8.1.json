@@ -1,0 +1,50 @@
+{
+  "primary": {
+    "baseline": 0.3692864042387627,
+    "rho0": 0.12085623571954954,
+    "ratio": 3.055584199194344,
+    "floor010": 0.13293742930289554,
+    "regional_anchored": {
+      "err_A": 0.9156216881908461,
+      "err_B": 0.21717677603822633,
+      "ratio": 0.23719051092743387
+    },
+    "global_anchored": {
+      "err_A": 0.764753564829867,
+      "err_B": 0.37136459631894114,
+      "ratio": 0.48560034682748787
+    },
+    "claims": {
+      "P1_baseline_ratio": true,
+      "P2_strong_floor": true,
+      "P3_anchored_barrier": true,
+      "P4_leak_ordering": true
+    },
+    "pass": 4,
+    "total": 4
+  },
+  "robustness": {
+    "baseline": 0.38902049176180986,
+    "rho0": 0.11998678931846242,
+    "ratio": 3.2421943613250024,
+    "floor010": 0.10355367330973506,
+    "regional_anchored": {
+      "err_A": 0.8964571587326111,
+      "err_B": 0.1887824182589443,
+      "ratio": 0.21058721704653482
+    },
+    "global_anchored": {
+      "err_A": 0.7455496824766739,
+      "err_B": 0.3692013558901114,
+      "ratio": 0.4952069118501203
+    },
+    "claims": {
+      "P1_baseline_ratio": true,
+      "P2_strong_floor": true,
+      "P3_anchored_barrier": true,
+      "P4_leak_ordering": true
+    },
+    "pass": 4,
+    "total": 4
+  }
+}

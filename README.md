@@ -109,3 +109,25 @@ redundancy 4): RMSE knowing 0.089 < 0.20, local 0.530 and unaware
 0.846/0.739/0.530/0.292. Scale law disclosed as near-identity
 explaining the M4 flaw. Run: `run_v060.py`; files
 `prereg/results_v0.6.0.*`, `test_civilization_v060.py`.
+
+## v0.7.0 leader as common-mode noise (5/8 PASS)
+
+Scenario label as Jean requested ("Donald Trump as noise for
+self-knowing"); model is a generic charismatic polarizing leader
+archetype — no claim about any real person/party/electorate, no
+partisan claim, no prediction. Prereg `prereg_v0.7.0.md` frozen
+first; primary 1801-1864, robustness 1901-1964 agree on every
+verdict. Amplitude sets error level (A=1.0 err 0.842 vs A=0.3
+0.212); correlation at equal power sets volatility (mean-fluctuation
+ratio 1.82 rho 0.95 vs 0.30); self-knowing q=0->0.40 err
+1.065->0.641; conformity lowers std (0.122 vs 0.205) while dragging
+knowing carriers wrong (err 0.483 vs 0.310); fact-check calibrators
+cut err to 0.69x observer-only; delayed correction (d=4) oscillates
+(late RMS 14x immediate, period 13.6). FAILs kept: A=0 baseline err
+0.400 (correlated noise remains), barrier leaks through global-mean
+social coupling (err_B/err_A 0.85), hysteresis decay slower than bar
+(persistence q=0.40 0.405). Run: `run_v070.py`; files
+`prereg/results_v0.7.0.*`, `test_civilization_v070.py`.
+
+## v0.8.0/v0.8.1 leader corrected laws
+Anchor floor heals correlated baseline; barrier needs regional coupling + anchored healthy side; post-switch triad collapses persistence. See results_v0.8.0.md. L1/L6/L8 stay FAIL.

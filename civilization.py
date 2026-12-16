@@ -798,3 +798,101 @@ def persecution_v060(seed, mode, carriers=128, dim=32, destroy=0.75,
     else:
         raise ValueError(mode)
     return float(np.sqrt(np.mean((rec - pattern) ** 2)))
+
+
+# --- v0.7.0 charismatic polarizing leader as common-mode noise ---
+# (prereg_v0.7.0.md frozen before measuring)
+# Generic archetype only: no claim about any real person/party/electorate.
+
+def leader_run(seed, A=1.0, rho=0.9, q=0.10, conformity=0.05,
+               barrier=0.0, calibrator=0.0, cal_delay=0, diaspora=0,
+               T=200, hysteresis=0, sigma=0.08, anchor_floor=0.0,
+               regional=0.0, heal_after=0.0, floor_after=0.0,
+               floor_B=0.0, regional_noise=0.0):
+    """Leader broadcast as correlated noise source; see prereg v0.7.0.
+
+    Returns dict of metrics. x = belief error vs healthy pattern 0.
+    """
+    rng = np.random.default_rng(seed)
+    Nl = 256
+    x = rng.normal(0, 0.05, Nl)
+    knowing = np.zeros(Nl, bool)
+    knowing[rng.choice(Nl, int(round(q * Nl)), replace=False)] = True
+    capture = A / (A + 0.4) if A > 0 else 0.0
+    g = 0.12 * capture
+    penetration = np.ones(Nl)
+    penetration[Nl // 2:] = 1.0 - barrier
+    k_ind = 0.10 * (1.0 - capture)
+    mean_hist = []
+    x_switch = None
+    total = T + hysteresis
+    for t in range(total):
+        leader_on = t < T
+        m = x.mean()
+        mean_hist.append(m)
+        if t == T:
+            x_switch = m
+        dx = np.zeros(Nl)
+        if leader_on:
+            dx += g * penetration * (A - x)
+        # coupling target: global mean, or regional mean (v0.8 barrier leak)
+        if regional:
+            mA, mB = x[:Nl//2].mean(), x[Nl//2:].mean()
+            m_reg = np.concatenate([np.full(Nl//2, mA), np.full(Nl//2, mB)])
+            m_tgt = (1-regional)*m + regional*m_reg
+        else:
+            m_tgt = m
+        dx += conformity * (m_tgt - x)      # conformity reward
+        dx += k_ind * (m_tgt - x)           # independent channels
+        dx -= 0.25 * knowing * x            # self-knowing anchor
+        dx -= anchor_floor * x              # anchor floor every unit
+        if floor_B: dx[Nl//2:] -= floor_B * x[Nl//2:]  # anchored healthy side
+        if not leader_on:
+            dx -= heal_after * m            # post-switch calibrator
+            dx -= floor_after * x           # post-switch anchor floor
+        if calibrator:
+            delayed_mean = mean_hist[max(0, t - cal_delay)]
+            dx -= calibrator * delayed_mean  # fact-check broadcast
+        if diaspora and leader_on:
+            # returning self-knowing carriers anchor in region A
+            idx = rng.choice(Nl // 2, diaspora, replace=False)
+            dx[idx] -= 0.25 * x[idx]
+        common = rng.normal()
+        idio = rng.normal(size=Nl)
+        noise = np.sqrt(rho) * common + np.sqrt(1.0 - rho) * idio
+        if regional_noise:
+            # barrier decorrelates common noise across regions
+            cA, cB = rng.normal(), rng.normal()
+            reg = np.concatenate([np.full(Nl//2, cA), np.full(Nl//2, cB)])
+            noise = (1-regional_noise)*noise + regional_noise*(
+                np.sqrt(rho)*reg + np.sqrt(1.0-rho)*idio)
+        dx += sigma * noise
+        x = np.clip(x + dx, -3.0, 3.0)
+    mean_hist = np.array(mean_hist)
+    late = mean_hist[150:200]
+    out = {
+        "err": float(np.mean(np.abs(x))),
+        "mean_x": float(x.mean()),
+        "std_x": float(x.std()),
+        "err_knowing": float(np.mean(np.abs(x[knowing])))
+        if knowing.any() else float("nan"),
+        "err_A": float(np.mean(np.abs(x[:Nl // 2]))),
+        "err_B": float(np.mean(np.abs(x[Nl // 2:]))),
+        "late_rms_fluct": float(np.sqrt(np.mean((late - late.mean()) ** 2))),
+        "late_rms": float(np.sqrt(np.mean(late ** 2))),
+    }
+    # dominant period of population-mean series, steps 50-200 (FFT)
+    series = mean_hist[50:200] - mean_hist[50:200].mean()
+    power = np.abs(np.fft.rfft(series)) ** 2
+    if len(power) > 2 and power[1:].max() > 0:
+        k_peak = 1 + int(np.argmax(power[1:]))
+        out["period"] = float(len(series) / k_peak)
+    else:
+        out["period"] = float("nan")
+    if hysteresis and x_switch not in (None, 0.0):
+        out["persistence"] = float(x.mean() / x_switch)
+    return out
+
+
+def leader_median(seeds, key, **kw):
+    return float(np.median([leader_run(s, **kw)[key] for s in seeds]))
