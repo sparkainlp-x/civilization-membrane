@@ -1,0 +1,29 @@
+{
+  "access_right": "open",
+  "creators": [
+    {
+      "affiliation": "Spark AI NLP, Fredericton, New Brunswick, Canada",
+      "name": "Brisson, Jean-Fran\u00e7ois",
+      "orcid": "0009-0000-9778-5374"
+    }
+  ],
+  "description": "<p>A soap bubble with a smart door: good help in, stranger out. Civilization membrane: community/culture research prototype. Disability-led, consent and cultural authority first, pre-pilot. Zero external replication so far. FAILs and negative results are kept in the repository.</p>",
+  "keywords": [
+    "synthetic",
+    "negative results",
+    "reproducible",
+    "zero external replication"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/sparkainlp-x/civilization-membrane",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "title": "Civilization membrane",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only"
+}
