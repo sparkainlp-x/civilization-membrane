@@ -1,0 +1,14 @@
+[
+  "test_audit.py::test_anticip_ramp_equals_mirror_in_nodrift_triad",
+  "test_audit.py::test_anticip_ramp_whole_phase_and_gate",
+  "test_audit.py::test_anticip_timed_equals_mirror_in_nodrift_triad",
+  "test_audit.py::test_anticip_timed_gate_and_window",
+  "test_audit.py::test_bias_schedules",
+  "test_audit.py::test_excess_decomposition_identity",
+  "test_audit.py::test_kappa_zero_calibrator_alone_is_baseline",
+  "test_audit.py::test_mirror_target_downweights_estimated_corrupt_channel",
+  "test_audit.py::test_observer_alone_exact_null_and_pairing",
+  "test_audit.py::test_register_seen_threshold",
+  "test_audit.py::test_seeds_fresh_and_disjoint",
+  "test_audit.py::test_transform_target_directions"
+]

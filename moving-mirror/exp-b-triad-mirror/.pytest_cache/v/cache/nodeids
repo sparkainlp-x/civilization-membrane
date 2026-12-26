@@ -1,0 +1,8 @@
+[
+  "test_audit.py::test_bias_rotation_schedule",
+  "test_audit.py::test_excess_decomposition_identity",
+  "test_audit.py::test_mirror_target_downweights_estimated_corrupt_channel",
+  "test_audit.py::test_observer_alone_is_exact_null_both_regimes",
+  "test_audit.py::test_original_nodrift_replicates_source_exactly",
+  "test_audit.py::test_wrong_mirror_differs_from_mirror_and_is_deterministic"
+]
